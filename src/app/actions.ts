@@ -26,6 +26,9 @@ export async function getGeneration(scenario: string): Promise<GenerationResult>
   } catch (error) {
     console.error("Error in getGeneration server action:", error);
     // Re-throw the error to be caught by the client-side caller
+    if (error instanceof Error) {
+        throw error;
+    }
     throw new Error("An error occurred while generating the soundscape. Please try again.");
   }
 }
